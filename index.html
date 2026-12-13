@@ -1,34 +1,214 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Yogi Python Projects</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
   background: #101827;
   color: white;
-  font-family: Arial;
   text-align: center;
-  padding: 30px;
 }
+
+header {
+  padding: 25px 10px;
+}
+
+header h1 {
+  color: #60a5fa;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
 .card {
-  background: #253449;
+  max-width: 480px;
+  margin: 20px auto;
   padding: 25px;
-  border-radius: 15px;
+  background: #253449;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #0005;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  background: #172554;
+  border-radius: 12px;
+  line-height: 1.9;
+}
+
+footer {
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 13px;
 }
 </style>
 </head>
+
 <body>
 
-<h1>Welcome to Yogi Python Projects!</h1>
-<h2>Learn • Build • Share</h2>
+<header>
+  <h1>Yogi Python Projects</h1>
+  <h3>Learn • Build • Share</h3>
+  <p>Welcome to my programming world!</p>
+</header>
 
 <div class="card">
-<h2>Student Marks Calculator</h2>
-<p>My first Python project.</p>
-<p>Created using Python.</p>
-<p>Developer: Yogi</p>
+
+  <h2>Student Marks Calculator</h2>
+
+  <p>Enter your details below</p>
+
+  <input
+    type="text"
+    id="student"
+    placeholder="Enter student name"
+  >
+
+  <input
+    type="number"
+    id="m1"
+    placeholder="Subject 1 marks (0-100)"
+    min="0" max="100"
+  >
+
+  <input
+    type="number"
+    id="m2"
+    placeholder="Subject 2 marks (0-100)"
+    min="0" max="100"
+  >
+
+  <input
+    type="number"
+    id="m3"
+    placeholder="Subject 3 marks (0-100)"
+    min="0" max="100"
+  >
+
+  <button onclick="calculate()">
+    Calculate My Result
+  </button>
+
+  <div id="result"></div>
+
 </div>
+
+<footer>
+  <p>Created by Yogi</p>
+  <p>My first interactive website | 2026</p>
+</footer>
+
+<script>
+
+function calculate() {
+
+  let name = document.getElementById("student").value.trim();
+
+  let m1 = document.getElementById("m1").value;
+  let m2 = document.getElementById("m2").value;
+  let m3 = document.getElementById("m3").value;
+
+  let result = document.getElementById("result");
+
+  let marks = [m1, m2, m3];
+
+  if (name === "" || marks.some(m =>
+      m.trim() === "" ||
+      !Number.isFinite(Number(m)) ||
+      Number(m) < 0 ||
+      Number(m) > 100)) {
+
+    result.style.display = "block";
+    result.innerHTML = "Please enter a name and valid marks from 0 to 100.";
+    return;
+  }
+
+  let total = Number(m1) + Number(m2) + Number(m3);
+
+  let average = total / 3;
+
+  let grade;
+
+  if (average >= 90) {
+    grade = "A+";
+  } else if (average >= 80) {
+    grade = "A";
+  } else if (average >= 70) {
+    grade = "B";
+  } else if (average >= 60) {
+    grade = "C";
+  } else if (average >= 50) {
+    grade = "D";
+  } else {
+    grade = "Needs improvement";
+  }
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    <h2>Student Result</h2>
+    <p><b>Name:</b> ${escapeHTML(name)}</p>
+    <p><b>Total:</b> ${total} / 300</p>
+    <p><b>Average:</b> ${average.toFixed(2)}</p>
+    <p><b>Percentage:</b> ${average.toFixed(2)}%</p>
+    <p><b>Grade:</b> ${grade}</p>
+  `;
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+</script>
 
 </body>
 </html>
