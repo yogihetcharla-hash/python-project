@@ -2,12 +2,15 @@
 print("Python Projects")
 
 name = input("Enter student name: ")
-m1 = float(input("Enter marks in subject 1: "))
-m2 = float(input("Enter marks in subject 2: "))
-m3 = float(input("Enter marks in subject 3: "))
-
-total = m1 + m2 + m3
-average = total / 3
+m1 = float(input("Enter marks in telugu 1: "))
+m2 = float(input("Enter marks in english 2: "))
+m3 = float(input("Enter marks in maths 3: "))
+m4 = float(input("Enter marks in physics  4: "))
+m5 = float(input("Enter marks in chemistry 5: "))
+m6 = float(input("Enter marks in computer science 6: "))
+m7 = float(input("Enter marks in elementary biology  7: "))
+total = m1 + m2 + m3 + m4 + m5 + m6 + m7
+average = total / 7
 
 print("Student:", name)
 print("Total marks:", total)
