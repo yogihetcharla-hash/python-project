@@ -7,215 +7,368 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<title>OG Student Marks Calculator</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  
+    <title>AcademicVoiceBuddy - Marks Calculator</title>
 
-body {
-  margin: 0;
-  padding: 25px 15px;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
-}
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 
-header {
-  padding: 25px 10px;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-header h1 {
-  color: #60a5fa;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+            margin: 0;
+            padding: 20px;
+        }
 
-.card {
-  max-width: 480px;
-  margin: 25px auto;
-  padding: 25px;
-  background: #26374f;
-  border-radius: 18px;
-  box-shadow: 0 5px 15px #0005;
-}
+        .container {
+            max-width: 500px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
 
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-}
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            font-size: 27px;
+        }
 
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: 19px;
+        }
 
-button:hover {
-  background: #1d4ed8;
-}
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
 
-#result {
-  display: none;
-  margin-top: 20px;
-  padding: 20px;
-  background: #192b59;
-  border-radius: 12px;
-  line-height: 2;
-}
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
 
-footer {
-  margin-top: 35px;
-  color: #94a3b8;
-  font-size: 13px;
-}
-</style>
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .calculate {
+            background: #2563eb;
+        }
+
+        .reset {
+            background: #64748b;
+        }
+
+        .download {
+            background: #16a34a;
+        }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #eff6ff;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-<h1>Academic Voice Buddy</h1>
-<h3>Learn • Build • Share</h3>
-<p>Welcome to my programming world!</p>
-</header>
+<div class="container">
 
-<div class="card">
+    <h1>AcademicVoiceBuddy</h1>
+    <h2>7-Subject Marks Calculator</h2>
 
-<h2>Student Marks Calculator</h2>
-<p>Enter your details below</p>
+    <form id="marksForm">
 
-<input type="text" id="name"
-placeholder="Enter student name">
+        <label for="studentName">Student Name</label>
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+            required
+        >
 
-<input type="number" id="s1"
-placeholder="Maths marks (0-100)" min="0" max="100">
+        <label for="s1">Subject 1 Marks (out of 100)</label>
+        <input type="number" id="s1" min="0" max="100" step="1" required>
 
-<input type="number" id="s2"
-placeholder="Physics marks (0-100)" min="0" max="100">
+        <label for="s2">Subject 2 Marks (out of 100)</label>
+        <input type="number" id="s2" min="0" max="100" step="1" required>
 
-<input type="number" id="s3"
-placeholder="Chemistry marks (0-100)" min="0" max="100">
+        <label for="s3">Subject 3 Marks (out of 100)</label>
+        <input type="number" id="s3" min="0" max="100" step="1" required>
 
-<input type="number" id="s4"
-placeholder="Telugu marks (0-100)" min="0" max="100">
+        <label for="s4">Subject 4 Marks (out of 100)</label>
+        <input type="number" id="s4" min="0" max="100" step="1" required>
 
-<input type="number" id="s5"
-placeholder="English marks (0-100)" min="0" max="100">
+        <label for="s5">Subject 5 Marks (out of 100)</label>
+        <input type="number" id="s5" min="0" max="100" step="1" required>
 
-<input type="number" id="s6"
-placeholder="Computer Science marks (0-100)" min="0" max="100">
+        <label for="s6">Subject 6 Marks (out of 100)</label>
+        <input type="number" id="s6" min="0" max="100" step="1" required>
 
-<input type="number" id="s7"
-placeholder="Elementary Biology marks (0-100)" min="0" max="100">
+        <label for="s7">Subject 7 Marks (out of 100)</label>
+        <input type="number" id="s7" min="0" max="100" step="1" required>
 
-<button onclick="calculate()">
-Calculate My Result
-</button>
+        <button type="submit" class="calculate">
+            Calculate Result
+        </button>
 
-<div id="result">
-<h2>Student Result</h2>
-<p id="student"></p>
-<p id="total"></p>
-<p id="average"></p>
-<p id="percentage"></p>
-<p id="grade"></p>
+        <button type="reset" class="reset">
+            Reset
+        </button>
+
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+
+    <button
+        type="button"
+        id="downloadPDF"
+        class="download"
+        style="display:none;"
+        onclick="downloadResult()"
+    >
+        Download Result as PDF
+    </button>
+
+    <div class="footer">
+        Created with AcademicVoiceBuddy
+    </div>
+
 </div>
-
-</div>
-
-<footer>
-<p>Created by Yogi</p>
-<p>My interactive website | 2026</p>
-</footer>
 
 <script>
 
-function calculate() {
+    const form = document.getElementById("marksForm");
 
-  let name = document.getElementById("name").value.trim();
+    let latestResult = null;
 
-  let marks = [];
+    form.addEventListener("submit", function(event) {
 
-  for (let i = 1; i <= 7; i++) {
+        event.preventDefault();
 
-    let value = document.getElementById("s" + i).value;
+        const name = document.getElementById("studentName").value.trim();
 
-    if (value === "" || Number(value) < 0 ||
-        Number(value) > 100) {
-      alert("Enter valid marks (0-100) for all 7 subjects.");
-      return;
+        let marks = [];
+
+        for (let i = 1; i <= 7; i++) {
+
+            const input = document.getElementById("s" + i);
+            const value = input.value.trim();
+            const mark = Number(value);
+
+            if (
+                value === "" ||
+                !Number.isInteger(mark) ||
+                mark < 0 ||
+                mark > 100
+            ) {
+                alert("Please enter a whole number between 0 and 100 for every subject.");
+                input.focus();
+                return;
+            }
+
+            marks.push(mark);
+        }
+
+        if (name === "") {
+            alert("Please enter the student name.");
+            return;
+        }
+
+        const total = marks.reduce((a, b) => a + b, 0);
+        const percentage = total / 7;
+        const passed = marks.every(mark => mark >= 35);
+
+        let grade;
+
+        if (!passed) {
+            grade = "F";
+        } else if (percentage >= 90) {
+            grade = "A+";
+        } else if (percentage >= 80) {
+            grade = "A";
+        } else if (percentage >= 70) {
+            grade = "B";
+        } else if (percentage >= 60) {
+            grade = "C";
+        } else if (percentage >= 50) {
+            grade = "D";
+        } else {
+            grade = "E";
+        }
+
+        latestResult = {
+            name,
+            marks,
+            total,
+            percentage,
+            grade,
+            passed
+        };
+
+        const result = document.getElementById("result");
+
+        result.innerHTML = `
+            <h2>Student Result</h2>
+            <p><b>Name:</b> ${escapeHTML(name)}</p>
+            <p><b>Total Marks:</b> ${total} / 700</p>
+            <p><b>Percentage:</b> ${percentage.toFixed(2)}%</p>
+            <p><b>Grade:</b> ${grade}</p>
+            <p><b>Result:</b> ${passed ? "PASSED" : "FAILED"}</p>
+        `;
+
+        result.style.display = "block";
+
+        document.getElementById("downloadPDF").style.display = "block";
+
+    });
+
+
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, function(character) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+            return entities[character];
+        });
     }
 
-    marks.push(Number(value));
-  }
 
-  if (name === "") {
-    alert("Please enter student name!");
-    return;
-  }
+    function downloadResult() {
 
-  let total = 0;
+        if (!latestResult) {
+            alert("Please calculate the result first.");
+            return;
+        }
 
-  for (let mark of marks) {
-    total += mark;
-  }
+        if (!window.jspdf) {
+            alert("PDF library could not load. Check your internet connection and try again.");
+            return;
+        }
 
-  let average = total / 7;
-  let percentage = (total / 700) * 100;
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
 
-  let grade;
+        const {
+            name,
+            marks,
+            total,
+            percentage,
+            grade,
+            passed
+        } = latestResult;
 
-  if (marks.some(mark => mark < 35)) {
-    grade = "Fail";
-  }
-  else if (percentage >= 90) {
-    grade = "A+";
-  }
-  else if (percentage >= 80) {
-    grade = "A";
-  }
-  else if (percentage >= 70) {
-    grade = "B";
-  }
-  else if (percentage >= 50) {
-    grade = "C";
-  }
-  else {
-    grade = "D";
-  }
+        pdf.setFontSize(20);
+        pdf.setTextColor(37, 99, 235);
 
-  document.getElementById("student").innerHTML =
-    "Name: " + name;
+        pdf.text("AcademicVoiceBuddy", 105, 20, {
+            align: "center"
+        });
 
-  document.getElementById("total").innerHTML =
-    "Total: " + total + " / 700";
+        pdf.setFontSize(15);
+        pdf.setTextColor(0, 0, 0);
 
-  document.getElementById("average").innerHTML =
-    "Average: " + average.toFixed(2);
+        pdf.text("STUDENT REPORT CARD", 105, 35, {
+            align: "center"
+        });
 
-  document.getElementById("percentage").innerHTML =
-    "Percentage: " + percentage.toFixed(2) + "%";
+        pdf.setFontSize(12);
 
-  document.getElementById("grade").innerHTML =
-    "Grade: " + grade;
+        pdf.text("Student Name: " + name, 20, 55);
 
-  document.getElementById("result").style.display = "block";
-}
+        pdf.text("Subject-wise Marks:", 20, 68);
+
+        for (let i = 0; i < 7; i++) {
+
+            pdf.text(
+                "Subject " + (i + 1) + ": " + marks[i] + " / 100",
+                25,
+                82 + i * 10
+            );
+
+        }
+
+        pdf.setDrawColor(37, 99, 235);
+        pdf.line(20, 158, 190, 158);
+
+        pdf.setFontSize(13);
+
+        pdf.text("Total Marks: " + total + " / 700", 20, 174);
+
+        pdf.text(
+            "Percentage: " + percentage.toFixed(2) + "%",
+            20,
+            188
+        );
+
+        pdf.text("Grade: " + grade, 20, 202);
+
+        pdf.text(
+            "Result: " + (passed ? "PASSED" : "FAILED"),
+            20,
+            216
+        );
+
+        pdf.setFontSize(10);
+        pdf.setTextColor(100, 100, 100);
+
+        pdf.text("Created by AcademicVoiceBuddy", 105, 270, {
+            align: "center"
+        });
+
+        pdf.save("Student_Result.pdf");
+
+    }
+
+
+    form.addEventListener("reset", function() {
+
+        document.getElementById("result").style.display = "none";
+
+        document.getElementById("downloadPDF").style.display = "none";
+
+        latestResult = null;
+
+    });
 
 </script>
 
 </body>
 </html>
-
